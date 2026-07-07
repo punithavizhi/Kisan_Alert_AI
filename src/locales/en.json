@@ -1,0 +1,52 @@
+{
+  "appName": "Kisan Alert AI",
+  "tagline": "Smart Agriculture Platform",
+
+  "home": "Home",
+  "register": "Farmer Registration",
+  "crop": "Crop Recommendation",
+  "disease": "Disease Detection",
+  "weather": "Weather Alerts",
+  "voice": "Voice Assistant",
+  "dashboard": "Dashboard",
+
+  "preferredLanguage": "Preferred Language",
+
+  "heroTitle": "Kisan Alert AI",
+  "heroSubtitle": "AI Powered Smart Water, Crop & Advisory System",
+  "heroDescription": "Helping farmers make smarter decisions using Artificial Intelligence, weather forecasting, crop disease detection, multilingual voice assistant and satellite insights.",
+
+  "farmerRegistration": "Farmer Registration",
+  "cropRecommendation": "Crop Recommendation",
+  "diseaseDetection": "Disease Detection",
+  "weatherAlerts": "Weather Alerts",
+  "voiceAssistant": "Voice Assistant",
+  "farmerDashboard": "Farmer Dashboard",
+
+  "statsHeading": "Platform Statistics",
+  "statsFarmers": "Registered Farmers",
+  "statsCrops": "Crop Recommendations",
+  "statsWeather": "Weather Monitoring",
+  "statsAccuracy": "AI Prediction Accuracy",
+
+  "featuresHeading": "AI Features",
+  "featuresSubHeading": "Everything a farmer needs in one intelligent platform.",
+
+  "feature1Title": "Crop Recommendation",
+  "feature1Desc": "AI suggests the most suitable crop based on soil, weather and groundwater.",
+
+  "feature2Title": "Disease Detection",
+  "feature2Desc": "Upload a crop image and Gemini AI detects diseases instantly.",
+
+  "feature3Title": "Weather Alerts",
+  "feature3Desc": "Live weather forecast with irrigation recommendations.",
+
+  "feature4Title": "Voice Assistant",
+  "feature4Desc": "Talk to the AI assistant in your preferred language.",
+
+  "feature5Title": "Farmer Dashboard",
+  "feature5Desc": "Manage farms, crops and AI recommendations in one place.",
+
+  "feature6Title": "Multilingual Support",
+  "feature6Desc": "Available in English, Tamil and Hindi."
+}
