@@ -1,236 +1,117 @@
 import { useState } from "react";
 import {
-  Search,
-  Thermometer,
   CloudRain,
+  Thermometer,
   Droplets,
   Wind,
-  CloudSun,
-  AlertTriangle,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 function WeatherAlerts() {
-  const [city, setCity] = useState("");
-  const [weather, setWeather] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
 
-  const getWeather = async () => {
-    if (!city) {
-      alert("Please enter city name");
-      return;
-    }
-
-    setLoading(true);
-
-    try {
-      const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
-
-      const response = await fetch(
-        `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`
-      );
-
-      const data = await response.json();
-
-      if (data.cod !== 200) {
-        alert("City not found");
-        setLoading(false);
-        return;
-      }
-
-      setWeather(data);
-    } catch (error) {
-      console.log(error);
-      alert("Unable to fetch weather.");
-    }
-
-    setLoading(false);
-  };
-
-  const irrigationAdvice = () => {
-    if (!weather) return "";
-
-    const temp = weather.main.temp;
-    const humidity = weather.main.humidity;
-    const condition = weather.weather[0].main;
-
-    if (condition === "Rain") {
-      return "🌧 Rain is expected. Irrigation is NOT required today.";
-    }
-
-    if (temp > 35) {
-      return "☀ High temperature detected. Irrigate early morning or evening.";
-    }
-
-    if (humidity < 40) {
-      return "💧 Low humidity detected. Crops require additional watering.";
-    }
-
-    return "✅ Weather conditions are normal. Continue regular irrigation schedule.";
-  };
+  const [weather] = useState({
+    temperature: "31°C",
+    humidity: "78%",
+    rainfall: "65%",
+    wind: "12 km/h",
+    advice:
+      "Rain is expected today. Avoid irrigation and postpone fertilizer application.",
+  });
 
   return (
-    <div className="min-h-screen bg-green-50 py-10 px-6">
+    <div className="min-h-screen bg-gradient-to-br from-cyan-50 to-white py-12 px-6">
 
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl p-10">
 
-        <h1 className="text-5xl font-bold text-center text-green-700">
-          🌦 Weather & Irrigation Alerts
-        </h1>
+        <div className="text-center">
 
-        <p className="text-center mt-4 text-gray-600">
-          Get live weather information and smart irrigation advice.
-        </p>
+          <CloudRain
+            size={80}
+            className="mx-auto text-cyan-600"
+          />
 
-        {/* Search */}
+          <h1 className="text-4xl font-bold text-cyan-700 mt-5">
+            {t("weatherAlerts")}
+          </h1>
 
-        <div className="bg-white rounded-3xl shadow-xl p-8 mt-10">
+          <p className="text-gray-600 mt-3">
+            {t("weatherSubtitle")}
+          </p>
 
-          <div className="flex gap-4">
+        </div>
 
-            <input
-              type="text"
-              placeholder="Enter City (Example: Chennai)"
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              className="flex-1 border rounded-xl p-4 text-lg"
-            />
+        <div className="grid md:grid-cols-2 gap-8 mt-12">
 
-            <button
-              onClick={getWeather}
-              className="bg-green-600 hover:bg-green-700 text-white px-8 rounded-xl"
-            >
-              <Search size={25} />
-            </button>
+          <div className="bg-cyan-100 rounded-2xl p-6">
+
+            <Thermometer className="text-red-500 mb-4" size={40} />
+
+            <h3 className="font-bold text-xl">
+              {t("temperature")}
+            </h3>
+
+            <p className="text-3xl mt-2">
+              {weather.temperature}
+            </p>
+
+          </div>
+
+          <div className="bg-blue-100 rounded-2xl p-6">
+
+            <Droplets className="text-blue-600 mb-4" size={40} />
+
+            <h3 className="font-bold text-xl">
+              {t("humidity")}
+            </h3>
+
+            <p className="text-3xl mt-2">
+              {weather.humidity}
+            </p>
+
+          </div>
+
+          <div className="bg-green-100 rounded-2xl p-6">
+
+            <CloudRain className="text-green-600 mb-4" size={40} />
+
+            <h3 className="font-bold text-xl">
+              {t("rainChance")}
+            </h3>
+
+            <p className="text-3xl mt-2">
+              {weather.rainfall}
+            </p>
+
+          </div>
+
+          <div className="bg-purple-100 rounded-2xl p-6">
+
+            <Wind className="text-purple-600 mb-4" size={40} />
+
+            <h3 className="font-bold text-xl">
+              {t("windSpeed")}
+            </h3>
+
+            <p className="text-3xl mt-2">
+              {weather.wind}
+            </p>
 
           </div>
 
         </div>
 
-        {loading && (
+        <div className="bg-yellow-100 rounded-2xl p-8 mt-10">
 
-          <h2 className="text-center mt-10 text-2xl font-bold text-green-700">
-            Loading Weather...
+          <h2 className="text-2xl font-bold text-yellow-700">
+            🌾 {t("irrigationAdvice")}
           </h2>
 
-        )}
+          <p className="mt-4 text-lg">
+            {weather.advice}
+          </p>
 
-        {weather && (
-
-          <>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-
-              <div className="bg-white rounded-2xl shadow-lg p-6">
-
-                <Thermometer size={45} className="text-red-500" />
-
-                <h3 className="mt-4 text-gray-500">
-                  Temperature
-                </h3>
-
-                <h2 className="text-3xl font-bold">
-                  {weather.main.temp}°C
-                </h2>
-
-              </div>
-
-              <div className="bg-white rounded-2xl shadow-lg p-6">
-
-                <CloudSun size={45} className="text-yellow-500" />
-
-                <h3 className="mt-4 text-gray-500">
-                  Weather
-                </h3>
-
-                <h2 className="text-2xl font-bold capitalize">
-                  {weather.weather[0].description}
-                </h2>
-
-              </div>
-
-              <div className="bg-white rounded-2xl shadow-lg p-6">
-
-                <Droplets size={45} className="text-blue-500" />
-
-                <h3 className="mt-4 text-gray-500">
-                  Humidity
-                </h3>
-
-                <h2 className="text-3xl font-bold">
-                  {weather.main.humidity}%
-                </h2>
-
-              </div>
-
-              <div className="bg-white rounded-2xl shadow-lg p-6">
-
-                <Wind size={45} className="text-gray-700" />
-
-                <h3 className="mt-4 text-gray-500">
-                  Wind Speed
-                </h3>
-
-                <h2 className="text-3xl font-bold">
-                  {weather.wind.speed} m/s
-                </h2>
-
-              </div>
-
-            </div>
-
-            {/* Irrigation */}
-
-            <div className="bg-white rounded-3xl shadow-xl p-8 mt-10">
-
-              <h2 className="text-3xl font-bold text-green-700 flex items-center gap-3">
-
-                <CloudRain />
-
-                AI Irrigation Recommendation
-
-              </h2>
-
-              <div className="bg-green-100 rounded-xl p-6 mt-6">
-
-                <p className="text-lg leading-8">
-
-                  {irrigationAdvice()}
-
-                </p>
-
-              </div>
-
-            </div>
-
-            {/* Weather Alert */}
-
-            <div className="bg-white rounded-3xl shadow-xl p-8 mt-10">
-
-              <h2 className="text-3xl font-bold text-red-600 flex gap-3">
-
-                <AlertTriangle />
-
-                Weather Alert
-
-              </h2>
-
-              <div className="bg-red-100 rounded-xl p-6 mt-6">
-
-                <p className="text-lg">
-
-                  {weather.weather[0].main === "Rain"
-                    ? "⚠ Heavy rain expected. Avoid irrigation today."
-                    : "✅ No severe weather warning."}
-
-                </p>
-
-              </div>
-
-            </div>
-
-          </>
-
-        )}
+        </div>
 
       </div>
 

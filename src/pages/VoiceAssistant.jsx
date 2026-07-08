@@ -1,129 +1,98 @@
 import { useState } from "react";
 import { Mic, Volume2 } from "lucide-react";
-import { GoogleGenAI } from "@google/genai";
-
-const ai = new GoogleGenAI({
-  apiKey: import.meta.env.VITE_GEMINI_API_KEY,
-});
+import { useTranslation } from "react-i18next";
 
 function VoiceAssistant() {
-  const [question, setQuestion] = useState("");
-  const [answer, setAnswer] = useState("");
-  const [loading, setLoading] = useState(false);
+  const { t, i18n } = useTranslation();
+
+  const [text, setText] = useState("");
 
   const startListening = () => {
     const SpeechRecognition =
       window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
-      alert("Speech Recognition not supported in this browser.");
+      alert(t("speechNotSupported"));
       return;
     }
 
     const recognition = new SpeechRecognition();
 
-    recognition.lang = "ta-IN";
-    recognition.interimResults = false;
+    recognition.lang = i18n.language;
 
     recognition.start();
 
     recognition.onresult = (event) => {
-      setQuestion(event.results[0][0].transcript);
+      const transcript = event.results[0][0].transcript;
+      setText(transcript);
     };
   };
 
-  const askGemini = async () => {
-    if (!question) return;
+  const speakAnswer = () => {
+    if (!text) return;
 
-    setLoading(true);
+    const speech = new SpeechSynthesisUtterance(text);
 
-    const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+    speech.lang = i18n.language;
 
-      contents: `
-You are an expert agricultural assistant.
-
-Reply in the SAME language used by the farmer.
-
-Question:
-${question}
-
-Keep the answer short and easy for farmers.
-`,
-    });
-
-    setAnswer(response.text);
-
-    const speech = new SpeechSynthesisUtterance(response.text);
-
-    speech.lang = "ta-IN";
-
-    speechSynthesis.speak(speech);
-
-    setLoading(false);
+    window.speechSynthesis.speak(speech);
   };
 
   return (
-    <div className="min-h-screen bg-green-50 py-10 px-6">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-white py-12 px-6">
 
-      <div className="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl p-10">
+      <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl p-10">
 
-        <h1 className="text-5xl font-bold text-green-700 text-center">
-          🎤 AI Voice Assistant
-        </h1>
+        <div className="text-center">
 
-        <p className="text-center text-gray-600 mt-4">
-          Ask your farming questions using your voice.
-        </p>
+          <Mic
+            size={80}
+            className="mx-auto text-purple-600"
+          />
 
-        <button
-          onClick={startListening}
-          className="mt-10 w-full bg-green-600 hover:bg-green-700 text-white py-5 rounded-xl text-xl"
-        >
-          <Mic className="inline mr-2" />
-          Speak Now
-        </button>
+          <h1 className="text-4xl font-bold text-purple-700 mt-6">
+            {t("voiceAssistant")}
+          </h1>
 
-        <textarea
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          className="w-full border rounded-xl mt-8 p-5 h-40"
-        />
+          <p className="text-gray-600 mt-3">
+            {t("voiceSubtitle")}
+          </p>
 
-        <button
-          onClick={askGemini}
-          className="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl text-xl"
-        >
-          Ask Gemini
-        </button>
+        </div>
 
-        {loading && (
-          <h2 className="text-center mt-8 text-2xl">
-            Thinking...
-          </h2>
-        )}
+        <div className="mt-12 flex flex-col gap-6">
 
-        {answer && (
+          <button
+            onClick={startListening}
+            className="bg-purple-600 hover:bg-purple-700 text-white py-4 rounded-xl text-xl flex justify-center items-center gap-3"
+          >
 
-          <div className="bg-green-100 rounded-xl mt-10 p-8">
+            <Mic />
 
-            <h2 className="text-3xl font-bold flex gap-3 items-center">
+            {t("startSpeaking")}
 
-              <Volume2 />
+          </button>
 
-              AI Answer
+          <textarea
+            rows="8"
+            value={text}
+            readOnly
+            className="border rounded-xl p-5"
+            placeholder={t("voicePlaceholder")}
+          />
 
-            </h2>
+          <button
+            onClick={speakAnswer}
+            className="bg-green-600 hover:bg-green-700 text-white py-4 rounded-xl text-xl flex justify-center items-center gap-3"
+          >
 
-            <p className="mt-6 whitespace-pre-wrap leading-8">
+            <Volume2 />
 
-              {answer}
+            {t("listenAnswer")}
 
-            </p>
+          </button>
 
-          </div>
-
-        )}
+        </div>
 
       </div>
 

@@ -1,79 +1,82 @@
-import { Leaf, Mail, Phone, MapPin } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 function Footer() {
+  const { t } = useTranslation();
+
   return (
-    <footer className="bg-green-900 text-white">
+    <footer className="bg-green-800 text-white py-14 mt-20">
 
-      <div className="max-w-7xl mx-auto px-8 py-16 grid md:grid-cols-3 gap-12">
+      <div className="max-w-7xl mx-auto px-6">
 
-        <div>
+        <div className="grid md:grid-cols-3 gap-10">
 
-          <div className="flex items-center gap-3">
+          {/* About */}
 
-            <Leaf size={36} />
+          <div>
 
             <h2 className="text-3xl font-bold">
-              Kisan Alert AI
+              {t("appName")}
             </h2>
+
+            <p className="mt-4 text-green-100 leading-8">
+              {t("footerDescription")}
+            </p>
 
           </div>
 
-          <p className="mt-6 leading-8 text-green-100">
-            AI-powered Smart Water, Crop & Advisory System for sustainable agriculture.
-          </p>
+          {/* Quick Links */}
 
-        </div>
+          <div>
 
-        <div>
+            <h2 className="text-2xl font-bold mb-4">
+              {t("quickLinks")}
+            </h2>
 
-          <h3 className="text-2xl font-bold mb-6">
-            Quick Links
-          </h3>
+            <ul className="space-y-3">
 
-          <ul className="space-y-3 text-green-100">
+              <li>{t("home")}</li>
 
-            <li>Home</li>
-            <li>Features</li>
-            <li>AI Engine</li>
-            <li>Dashboard</li>
-            <li>Contact</li>
+              <li>{t("register")}</li>
 
-          </ul>
+              <li>{t("cropRecommendation")}</li>
 
-        </div>
+              <li>{t("diseaseDetection")}</li>
 
-        <div>
+              <li>{t("weatherAlerts")}</li>
 
-          <h3 className="text-2xl font-bold mb-6">
-            Contact
-          </h3>
+              <li>{t("voiceAssistant")}</li>
 
-          <div className="space-y-4 text-green-100">
+            </ul>
 
-            <p className="flex gap-3 items-center">
-              <Mail size={18} />
-              support@kisanalert.ai
-            </p>
+          </div>
 
-            <p className="flex gap-3 items-center">
-              <Phone size={18} />
-              +91 XXXXX XXXXX
-            </p>
+          {/* Contact */}
 
-            <p className="flex gap-3 items-center">
-              <MapPin size={18} />
+          <div>
+
+            <h2 className="text-2xl font-bold mb-4">
+              {t("contact")}
+            </h2>
+
+            <p>Email : support@kisanalertai.com</p>
+
+            <p className="mt-2">
               India
             </p>
 
+            <p className="mt-2">
+              AI Powered Agriculture Platform
+            </p>
+
           </div>
 
         </div>
 
-      </div>
+        <hr className="my-10 border-green-600" />
 
-      <div className="border-t border-green-800 text-center py-6 text-green-200">
-
-        © 2026 Kisan Alert AI | Built for Smart India Hackathon
+        <p className="text-center text-green-200">
+          © 2025 Kisan Alert AI. {t("rightsReserved")}
+        </p>
 
       </div>
 

@@ -1,65 +1,184 @@
 import { useState } from "react";
-import CropForm from "../components/CropForm";
-import RecommendationCard from "../components/RecommendationCard";
-import LoadingSpinner from "../components/LoadingSpinner";
-import { getCropRecommendation } from "../services/gemini";
+import { Sprout } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 function CropRecommendation() {
-  const [recommendation, setRecommendation] = useState("");
-  const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
 
-  const handleGenerate = async (formData) => {
-    setLoading(true);
+  const [form, setForm] = useState({
+    soil: "",
+    season: "",
+    ph: "",
+    rainfall: "",
+  });
 
-    try {
-      const result = await getCropRecommendation(formData);
-      setRecommendation(result);
-    } catch (error) {
-      console.error(error);
-      setRecommendation("❌ Failed to generate recommendation.");
+  const [result, setResult] = useState("");
+
+  const recommendCrop = () => {
+    if (
+      form.soil === "Black Soil" &&
+      form.season === "Kharif"
+    ) {
+      setResult("🌾 Rice");
+    } else if (
+      form.soil === "Red Soil"
+    ) {
+      setResult("🌱 Groundnut");
+    } else if (
+      form.soil === "Clay Soil"
+    ) {
+      setResult("🌽 Maize");
+    } else {
+      setResult("🌿 Cotton");
     }
-
-    setLoading(false);
   };
 
   return (
-    <div className="min-h-screen bg-green-50 py-10 px-6">
+    <div className="min-h-screen bg-green-50 py-12 px-6">
 
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-3xl mx-auto bg-white rounded-3xl shadow-xl p-10">
 
-        {/* Page Heading */}
+        <div className="text-center">
 
-        <div className="text-center mb-10">
+          <Sprout
+            size={70}
+            className="mx-auto text-green-600"
+          />
 
-          <h1 className="text-5xl font-bold text-green-700">
-            🌱 AI Crop Recommendation
+          <h1 className="text-4xl font-bold text-green-700 mt-5">
+            {t("cropRecommendation")}
           </h1>
 
-          <p className="mt-4 text-gray-600 text-lg">
-            Enter your farm details and let Gemini AI recommend the best crop
-            for maximum yield and profit.
+          <p className="text-gray-600 mt-3">
+            {t("cropSubtitle")}
           </p>
 
         </div>
 
-        {/* Farmer Form */}
+        <div className="mt-10 space-y-6">
 
-        <CropForm
-          onGenerate={handleGenerate}
-          loading={loading}
-        />
+          <div>
 
-        {/* Loading */}
+            <label className="font-semibold">
+              {t("soilType")}
+            </label>
 
-        {loading && <LoadingSpinner />}
+            <select
+              className="w-full border rounded-xl mt-2 p-4"
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  soil: e.target.value,
+                })
+              }
+            >
 
-        {/* AI Result */}
+              <option>{t("selectSoil")}</option>
 
-        {!loading && recommendation && (
-          <RecommendationCard
-            recommendation={recommendation}
-          />
-        )}
+              <option>Black Soil</option>
+
+              <option>Red Soil</option>
+
+              <option>Clay Soil</option>
+
+              <option>Sandy Soil</option>
+
+            </select>
+
+          </div>
+
+          <div>
+
+            <label className="font-semibold">
+              {t("cropSeason")}
+            </label>
+
+            <select
+              className="w-full border rounded-xl mt-2 p-4"
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  season: e.target.value,
+                })
+              }
+            >
+
+              <option>Kharif</option>
+
+              <option>Rabi</option>
+
+              <option>Zaid</option>
+
+            </select>
+
+          </div>
+
+          <div>
+
+            <label className="font-semibold">
+              {t("soilPH")}
+            </label>
+
+            <input
+              type="number"
+              className="w-full border rounded-xl mt-2 p-4"
+              placeholder="6.5"
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  ph: e.target.value,
+                })
+              }
+            />
+
+          </div>
+
+          <div>
+
+            <label className="font-semibold">
+              {t("rainfall")}
+            </label>
+
+            <input
+              type="number"
+              className="w-full border rounded-xl mt-2 p-4"
+              placeholder="700 mm"
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  rainfall: e.target.value,
+                })
+              }
+            />
+
+          </div>
+
+          <button
+            onClick={recommendCrop}
+            className="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-xl text-xl font-semibold"
+          >
+            {t("recommendCrop")}
+          </button>
+
+          {result && (
+
+            <div className="bg-green-100 rounded-2xl p-6 text-center">
+
+              <h2 className="text-2xl font-bold text-green-700">
+
+                {t("recommendedCrop")}
+
+              </h2>
+
+              <p className="text-3xl mt-4">
+                {result}
+              </p>
+
+            </div>
+
+          )}
+
+        </div>
 
       </div>
 

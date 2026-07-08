@@ -10,12 +10,14 @@ function Navbar() {
 
       <div className="max-w-7xl mx-auto px-6">
 
-        <div className="h-20 flex items-center justify-between">
+        <div className="flex justify-between items-center h-20">
 
           {/* Logo */}
 
-          <Link to="/" className="flex items-center gap-3">
-
+          <Link
+            to="/"
+            className="flex items-center gap-3"
+          >
             <img
               src="/icons.svg"
               alt="Logo"
@@ -23,38 +25,40 @@ function Navbar() {
             />
 
             <div>
-              <h1 className="text-3xl font-bold text-green-700">
+
+              <h1 className="text-2xl font-bold text-green-700">
                 {t("appName")}
               </h1>
 
               <p className="text-sm text-gray-500">
                 {t("tagline")}
               </p>
+
             </div>
 
           </Link>
 
           {/* Right Side */}
 
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-6">
 
             <Link
               to="/"
-              className="font-semibold text-gray-700 hover:text-green-600"
+              className="font-semibold hover:text-green-600 transition"
             >
               {t("home")}
             </Link>
 
             <Link
               to="/register"
-              className="font-semibold text-gray-700 hover:text-green-600"
+              className="font-semibold hover:text-green-600 transition"
             >
               {t("register")}
             </Link>
 
             <div className="flex items-center gap-2">
 
-              <span className="font-semibold">
+              <span className="font-medium text-gray-700">
                 🌍 {t("preferredLanguage")}
               </span>
 
@@ -64,7 +68,7 @@ function Navbar() {
 
             <Link to="/register">
 
-              <button className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-semibold">
+              <button className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-semibold transition">
                 {t("register")}
               </button>
 

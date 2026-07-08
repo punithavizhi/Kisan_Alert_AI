@@ -5,6 +5,8 @@ import en from "./locales/en.json";
 import ta from "./locales/ta.json";
 import hi from "./locales/hi.json";
 
+const savedLanguage = localStorage.getItem("language") || "en";
+
 i18n
   .use(initReactI18next)
   .init({
@@ -12,15 +14,17 @@ i18n
       en: {
         translation: en,
       },
+
       ta: {
         translation: ta,
       },
+
       hi: {
         translation: hi,
       },
     },
 
-    lng: localStorage.getItem("language") || "en",
+    lng: savedLanguage,
 
     fallbackLng: "en",
 

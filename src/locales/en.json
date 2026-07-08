@@ -48,5 +48,114 @@
   "feature5Desc": "Manage farms, crops and AI recommendations in one place.",
 
   "feature6Title": "Multilingual Support",
-  "feature6Desc": "Available in English, Tamil and Hindi."
+  "feature6Desc": "Available in English, Tamil and Hindi.",
+
+  "howItWorks": "How It Works",
+"howItWorksDesc": "Follow these simple steps to use Kisan Alert AI.",
+
+"step1Title": "1. Register",
+"step1Desc": "Create your farmer profile with your land and crop details.",
+
+"step2Title": "2. AI Recommendation",
+"step2Desc": "Gemini AI analyzes soil, weather and groundwater to recommend the best crop.",
+
+"step3Title": "3. Weather Alerts",
+"step3Desc": "Receive live weather updates and irrigation recommendations.",
+
+"step4Title": "4. Voice Assistant",
+"step4Desc": "Ask farming questions using your preferred language.",
+
+"testimonialHeading": "What Farmers Say",
+"testimonialSubHeading": "Thousands of farmers trust Kisan Alert AI.",
+
+"testimonial1": "The AI crop recommendation helped me improve my yield significantly.",
+"testimonial2": "Disease detection saved my crop at the right time.",
+"testimonial3": "The weather alerts are very useful for irrigation planning.",
+
+"footerDescription":"Helping farmers with Artificial Intelligence, weather forecasting, disease detection and multilingual support.",
+"quickLinks":"Quick Links",
+"contact":"Contact",
+"rightsReserved":"All Rights Reserved.",
+
+"registerFarm": "Register Your Farm",
+"registerSubtitle": "Complete your profile to receive AI-powered farming recommendations.",
+
+"farmerName": "Farmer Name",
+"enterName": "Enter your name",
+"mobileNumber": "Mobile Number",
+
+"selectLanguage": "Select Language",
+
+"village": "Village",
+"district": "District",
+"state": "State",
+
+"landArea": "Land Area (Acres)",
+
+"soilType": "Soil Type",
+"selectSoil": "Select Soil",
+
+"blackSoil": "Black Soil",
+"redSoil": "Red Soil",
+"claySoil": "Clay Soil",
+"sandySoil": "Sandy Soil",
+
+"soilPH": "Soil pH",
+
+"currentCrop": "Current Crop",
+
+"cropSeason": "Crop Season",
+
+"kharif": "Kharif",
+"rabi": "Rabi",
+"zaid": "Zaid",
+
+"irrigationType": "Irrigation Type",
+
+"borewell": "Borewell",
+"canal": "Canal",
+"rainfed": "Rain-fed",
+"dripIrrigation": "Drip Irrigation",
+
+"registerFarmButton": "Register Farm",
+
+"cropSubtitle":"AI suggests the best crop based on your farm details.",
+"recommendCrop":"Recommend Crop",
+"recommendedCrop":"Recommended Crop",
+"rainfall":"Annual Rainfall",
+
+"diseaseSubtitle":"Upload a crop leaf image and let AI detect diseases instantly.",
+"uploadCropImage":"Upload Crop Image",
+"clickToUpload":"Click here to upload an image",
+"detectDisease":"Detect Disease",
+"aiDiagnosis":"AI Diagnosis",
+"uploadImageAlert":"Please upload an image first.",
+
+"weatherSubtitle":"Live weather forecast with irrigation recommendations.",
+
+"temperature":"Temperature",
+"humidity":"Humidity",
+"rainChance":"Rain Probability",
+"windSpeed":"Wind Speed",
+
+"irrigationAdvice":"Irrigation Advice",
+
+"voiceSubtitle":"Talk with the AI assistant using your preferred language.",
+"startSpeaking":"Start Speaking",
+"listenAnswer":"Listen",
+"voicePlaceholder":"Your speech will appear here...",
+"speechNotSupported":"Speech Recognition is not supported in this browser.",
+
+"dashboardTitle":"Farmer Dashboard",
+"dashboardSubtitle":"Monitor your farm, weather and AI recommendations.",
+
+"registeredFarmer":"Registered Farmer",
+"todayWeather":"Today's Weather",
+"cropHealth":"Crop Health",
+
+"farmDetails":"Farm Details",
+
+"aiAdvice":"AI Farming Advice",
+
+"dashboardAdvice":"Based on the latest weather and soil conditions, irrigation is not required today. Monitor your crop for leaf diseases after rainfall."
 }

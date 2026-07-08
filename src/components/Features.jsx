@@ -3,7 +3,7 @@ import {
   Bug,
   CloudRain,
   Mic,
-  BarChart3,
+  LayoutDashboard,
   Languages,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -15,32 +15,32 @@ function Features() {
     {
       icon: <Sprout size={45} className="text-green-600" />,
       title: t("feature1Title"),
-      desc: t("feature1Desc"),
+      description: t("feature1Desc"),
     },
     {
       icon: <Bug size={45} className="text-red-600" />,
       title: t("feature2Title"),
-      desc: t("feature2Desc"),
+      description: t("feature2Desc"),
     },
     {
       icon: <CloudRain size={45} className="text-blue-600" />,
       title: t("feature3Title"),
-      desc: t("feature3Desc"),
+      description: t("feature3Desc"),
     },
     {
       icon: <Mic size={45} className="text-purple-600" />,
       title: t("feature4Title"),
-      desc: t("feature4Desc"),
+      description: t("feature4Desc"),
     },
     {
-      icon: <BarChart3 size={45} className="text-orange-600" />,
+      icon: <LayoutDashboard size={45} className="text-orange-600" />,
       title: t("feature5Title"),
-      desc: t("feature5Desc"),
+      description: t("feature5Desc"),
     },
     {
-      icon: <Languages size={45} className="text-teal-600" />,
+      icon: <Languages size={45} className="text-pink-600" />,
       title: t("feature6Title"),
-      desc: t("feature6Desc"),
+      description: t("feature6Desc"),
     },
   ];
 
@@ -53,11 +53,11 @@ function Features() {
           {t("featuresHeading")}
         </h2>
 
-        <p className="text-center text-gray-600 mt-4 mb-14">
+        <p className="text-center text-gray-600 mt-4 max-w-3xl mx-auto">
           {t("featuresSubHeading")}
         </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-8 mt-14">
 
           {features.map((feature, index) => (
 
@@ -70,12 +70,12 @@ function Features() {
                 {feature.icon}
               </div>
 
-              <h3 className="text-2xl font-bold text-gray-800 mb-4">
+              <h3 className="text-2xl font-bold text-gray-800">
                 {feature.title}
               </h3>
 
-              <p className="text-gray-600 leading-7">
-                {feature.desc}
+              <p className="text-gray-600 mt-4 leading-7">
+                {feature.description}
               </p>
 
             </div>

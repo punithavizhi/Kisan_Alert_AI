@@ -24,4 +24,146 @@
 
 "feature6Title":"बहुभाषी सहायता",
 
-"feature6Desc":"अंग्रेज़ी, तमिल और हिंदी में उपलब्ध।"}
+"feature6Desc":"अंग्रेज़ी, तमिल और हिंदी में उपलब्ध।",
+
+"howItWorks": "यह कैसे काम करता है",
+"howItWorksDesc": "Kisan Alert AI का उपयोग करने के लिए इन सरल चरणों का पालन करें।",
+
+"step1Title": "1. पंजीकरण करें",
+"step1Desc": "अपनी भूमि और फसल की जानकारी दर्ज करें।",
+
+"step2Title": "2. AI अनुशंसा",
+"step2Desc": "Gemini AI मिट्टी, मौसम और भूजल का विश्लेषण करके सर्वोत्तम फसल सुझाता है।",
+
+"step3Title": "3. मौसम अलर्ट",
+"step3Desc": "लाइव मौसम और सिंचाई सलाह प्राप्त करें।",
+
+"step4Title": "4. वॉयस असिस्टेंट",
+"step4Desc": "अपनी पसंदीदा भाषा में खेती से जुड़े प्रश्न पूछें।",
+
+"testimonialHeading": "किसान क्या कहते हैं",
+"testimonialSubHeading": "हजारों किसान Kisan Alert AI पर भरोसा करते हैं।",
+
+"testimonial1": "AI फसल अनुशंसा से मेरी पैदावार बढ़ी।",
+"testimonial2": "रोग पहचान ने मेरी फसल को समय पर बचा लिया।",
+"testimonial3": "मौसम अलर्ट सिंचाई की योजना बनाने में बहुत मददगार हैं।",
+
+"footerDescription":"कृत्रिम बुद्धिमत्ता, मौसम पूर्वानुमान, रोग पहचान और बहुभाषी सहायता के माध्यम से किसानों की मदद करता है।",
+"quickLinks":"त्वरित लिंक",
+"contact":"संपर्क",
+"rightsReserved":"सर्वाधिकार सुरक्षित।",
+
+"registerFarm": "अपने खेत का पंजीकरण करें",
+"registerSubtitle": "AI आधारित कृषि सुझाव प्राप्त करने के लिए अपनी जानकारी भरें।",
+
+"farmerName": "किसान का नाम",
+"enterName": "अपना नाम दर्ज करें",
+"mobileNumber": "मोबाइल नंबर",
+
+"selectLanguage": "भाषा चुनें",
+
+"village": "गाँव",
+"district": "जिला",
+"state": "राज्य",
+
+"landArea": "भूमि क्षेत्र (एकड़)",
+
+"soilType": "मिट्टी का प्रकार",
+"selectSoil": "मिट्टी चुनें",
+
+"blackSoil": "काली मिट्टी",
+"redSoil": "लाल मिट्टी",
+"claySoil": "चिकनी मिट्टी",
+"sandySoil": "रेतीली मिट्टी",
+
+"soilPH": "मिट्टी का pH",
+
+"currentCrop": "वर्तमान फसल",
+
+"cropSeason": "फसल का मौसम",
+
+"kharif": "खरीफ",
+"rabi": "रबी",
+"zaid": "ज़ायद",
+
+"irrigationType": "सिंचाई का प्रकार",
+
+"borewell": "बोरवेल",
+"canal": "नहर",
+"rainfed": "वर्षा आधारित",
+"dripIrrigation": "ड्रिप सिंचाई",
+
+"registerFarmButton": "खेत पंजीकृत करें",
+
+"cropSubtitle":"AI आपके खेत की जानकारी के आधार पर सर्वोत्तम फसल सुझाता है।",
+"recommendCrop":"फसल सुझाएँ",
+"recommendedCrop":"अनुशंसित फसल",
+"rainfall":"वार्षिक वर्षा",
+
+"diseaseSubtitle":"फसल की पत्ती की तस्वीर अपलोड करें और AI से रोग की पहचान करें।",
+"uploadCropImage":"फसल की तस्वीर अपलोड करें",
+"clickToUpload":"तस्वीर अपलोड करने के लिए यहाँ क्लिक करें",
+"detectDisease":"रोग पहचानें",
+"aiDiagnosis":"AI रोग पहचान",
+"uploadImageAlert":"कृपया पहले एक तस्वीर अपलोड करें।",
+
+"weatherSubtitle":"लाइव मौसम पूर्वानुमान और सिंचाई सलाह।",
+
+"temperature":"तापमान",
+"humidity":"आर्द्रता",
+"rainChance":"वर्षा की संभावना",
+"windSpeed":"हवा की गति",
+
+"irrigationAdvice":"सिंचाई सलाह",
+
+"voiceSubtitle":"अपनी पसंदीदा भाषा में AI सहायक से बात करें।",
+"startSpeaking":"बोलना शुरू करें",
+"listenAnswer":"सुनें",
+"voicePlaceholder":"आपकी आवाज़ यहाँ दिखाई देगी...",
+"speechNotSupported":"यह ब्राउज़र स्पीच रिकग्निशन को सपोर्ट नहीं करता।",
+
+"dashboardTitle":"किसान डैशबोर्ड",
+"dashboardSubtitle":"अपने खेत, मौसम और AI सुझावों की निगरानी करें।",
+
+"registeredFarmer":"पंजीकृत किसान",
+"todayWeather":"आज का मौसम",
+"cropHealth":"फसल की स्थिति",
+
+"farmDetails":"खेत की जानकारी",
+
+"aiAdvice":"AI कृषि सलाह",
+
+"dashboardAdvice":"वर्तमान मौसम और मिट्टी की स्थिति के आधार पर आज सिंचाई की आवश्यकता नहीं है। वर्षा के बाद फसल में पत्तियों के रोगों की निगरानी करें।",
+
+"appName":"Kisan Alert AI",
+"tagline":"स्मार्ट कृषि प्लेटफ़ॉर्म",
+
+"home":"होम",
+"register":"किसान पंजीकरण",
+"crop":"फसल सिफारिश",
+"disease":"रोग पहचान",
+"weather":"मौसम चेतावनी",
+"voice":"वॉयस असिस्टेंट",
+"dashboard":"डैशबोर्ड",
+
+"preferredLanguage":"पसंदीदा भाषा",
+
+"heroTitle":"Kisan Alert AI",
+
+"heroSubtitle":"AI आधारित स्मार्ट जल, फसल और सलाह प्रणाली",
+
+"heroDescription":"कृत्रिम बुद्धिमत्ता, मौसम पूर्वानुमान, रोग पहचान, बहुभाषी वॉयस असिस्टेंट और उपग्रह जानकारी के माध्यम से किसानों की सहायता करता है।",
+
+"farmerRegistration":"किसान पंजीकरण",
+"cropRecommendation":"फसल सिफारिश",
+"diseaseDetection":"रोग पहचान",
+"weatherAlerts":"मौसम चेतावनी",
+"voiceAssistant":"वॉयस असिस्टेंट",
+"farmerDashboard":"किसान डैशबोर्ड",
+
+"statsHeading":"प्लेटफ़ॉर्म आँकड़े",
+"statsFarmers":"पंजीकृत किसान",
+"statsCrops":"फसल सिफारिशें",
+"statsWeather":"मौसम निगरानी",
+"statsAccuracy":"AI सटीकता"
+}

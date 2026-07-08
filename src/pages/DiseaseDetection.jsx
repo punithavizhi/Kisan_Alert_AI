@@ -1,112 +1,111 @@
 import { useState } from "react";
-import { Upload } from "lucide-react";
-import { detectDisease } from "../services/diseaseDetection";
-import LoadingSpinner from "../components/LoadingSpinner";
+import { Image, Upload, ScanSearch } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 function DiseaseDetection() {
-  const [selectedImage, setSelectedImage] = useState(null);
-  const [preview, setPreview] = useState("");
-  const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
+
+  const [image, setImage] = useState(null);
   const [result, setResult] = useState("");
 
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-
-    if (!file) return;
-
-    setSelectedImage(file);
-    setPreview(URL.createObjectURL(file));
-    setResult("");
-  };
-
-  const handleAnalyze = async () => {
-    if (!selectedImage) {
-      alert("Please choose an image first.");
+  const detectDisease = () => {
+    if (!image) {
+      alert(t("uploadImageAlert"));
       return;
     }
 
-    setLoading(true);
-
-    const answer = await detectDisease(selectedImage);
-
-    setResult(answer);
-
-    setLoading(false);
+    // Dummy AI Result
+    setResult(
+      "Leaf Blight detected.\nRecommended: Apply Copper Oxychloride fungicide and avoid over-irrigation."
+    );
   };
 
   return (
-    <div className="min-h-screen bg-green-50 p-10">
+    <div className="min-h-screen bg-green-50 py-12 px-6">
 
-      <div className="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl p-10">
+      <div className="max-w-3xl mx-auto bg-white rounded-3xl shadow-xl p-10">
 
-        <h1 className="text-5xl font-bold text-green-700 text-center">
-          🌿 AI Crop Disease Detection
-        </h1>
+        <div className="text-center">
 
-        <p className="text-center text-gray-600 mt-4">
-          Upload a crop leaf image and let Gemini AI analyze it.
-        </p>
-
-        <div className="mt-10">
-
-          <label className="block text-xl font-semibold mb-4">
-            Select Crop Image
-          </label>
-
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleImageChange}
-            className="block w-full border border-gray-300 rounded-xl p-4"
+          <ScanSearch
+            size={70}
+            className="mx-auto text-green-600"
           />
+
+          <h1 className="text-4xl font-bold text-green-700 mt-5">
+            {t("diseaseDetection")}
+          </h1>
+
+          <p className="text-gray-600 mt-3">
+            {t("diseaseSubtitle")}
+          </p>
 
         </div>
 
-        {preview && (
+        <div className="mt-10">
 
-          <div className="mt-10 text-center">
+          <label className="font-semibold">
+            {t("uploadCropImage")}
+          </label>
 
-            <img
-              src={preview}
-              alt="Preview"
-              className="mx-auto rounded-2xl shadow-lg max-h-96"
-            />
+          <label className="flex items-center justify-center mt-4 border-2 border-dashed border-green-400 rounded-2xl p-10 cursor-pointer hover:bg-green-50 transition">
 
-            <button
-              onClick={handleAnalyze}
-              className="mt-8 bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-xl text-xl font-semibold"
-            >
-              <Upload className="inline mr-2" size={22} />
-              Analyze with Gemini AI
-            </button>
+            <div className="text-center">
 
-          </div>
+              <Image
+                size={60}
+                className="mx-auto text-green-600"
+              />
 
-        )}
+              <p className="mt-4 text-gray-600">
+                {image
+                  ? image.name
+                  : t("clickToUpload")}
+              </p>
 
-        {loading && (
-
-          <div className="mt-10">
-            <LoadingSpinner />
-          </div>
-
-        )}
-
-        {!loading && result && (
-
-          <div className="mt-10 bg-green-50 rounded-2xl p-8">
-
-            <h2 className="text-3xl font-bold text-green-700 mb-6">
-              🤖 AI Analysis
-            </h2>
-
-            <div className="whitespace-pre-wrap leading-8">
-              {result}
             </div>
 
-          </div>
+            <input
+              type="file"
+              accept="image/*"
+              hidden
+              onChange={(e) =>
+                setImage(e.target.files[0])
+              }
+            />
 
-        )}
+          </label>
+
+          <button
+            onClick={detectDisease}
+            className="w-full mt-8 bg-green-600 hover:bg-green-700 text-white py-4 rounded-xl text-xl font-semibold flex justify-center items-center gap-3"
+          >
+
+            <Upload size={24} />
+
+            {t("detectDisease")}
+
+          </button>
+
+          {result && (
+
+            <div className="mt-10 bg-green-100 rounded-2xl p-6">
+
+              <h2 className="text-2xl font-bold text-green-700">
+
+                {t("aiDiagnosis")}
+
+              </h2>
+
+              <p className="mt-4 whitespace-pre-line text-gray-700 leading-7">
+                {result}
+              </p>
+
+            </div>
+
+          )}
+
+        </div>
 
       </div>
 
